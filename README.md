@@ -5,18 +5,18 @@ A living repository demonstrating modern GitHub features through real examples.
 ## Stats
 
 <!-- STATS:START -->
-- **Merged external PRs:** 17
+- **Merged external PRs:** 18
 - **External repositories contributed to:** 5
 <!-- STATS:END -->
 
 ### Recent merges
 
 <!-- RECENT:START -->
+- [SikamikanikoBG/homelab-monitor #391](https://github.com/SikamikanikoBG/homelab-monitor/pull/391): fix(probes): back off unreachable AI servers (#371)
 - [SikamikanikoBG/homelab-monitor #348](https://github.com/SikamikanikoBG/homelab-monitor/pull/348): fix(fleet): expose GPU cards and containers in fleet payload
 - [SikamikanikoBG/homelab-monitor #236](https://github.com/SikamikanikoBG/homelab-monitor/pull/236): feat: make AI model registry fleet aware
 - [SikamikanikoBG/homelab-monitor #231](https://github.com/SikamikanikoBG/homelab-monitor/pull/231): feat: show maintenance-window badge on public status page
 - [neo4j/neo4j-graphrag-python #551](https://github.com/neo4j/neo4j-graphrag-python/pull/551): feat(llm): add structured output support to AnthropicLLM
-- [SikamikanikoBG/homelab-monitor #212](https://github.com/SikamikanikoBG/homelab-monitor/pull/212): feat(uptime): maintenance windows — silence alerts during planned work (#167)
 <!-- RECENT:END -->
 
 ## Goal
