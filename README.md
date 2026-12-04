@@ -5,18 +5,18 @@ A living repository demonstrating modern GitHub features through real examples.
 ## Stats
 
 <!-- STATS:START -->
-- **Merged external PRs:** 19
+- **Merged external PRs:** 20
 - **External repositories contributed to:** 5
 <!-- STATS:END -->
 
 ### Recent merges
 
 <!-- RECENT:START -->
+- [SikamikanikoBG/homelab-monitor #387](https://github.com/SikamikanikoBG/homelab-monitor/pull/387): fix(containers): keep fleet scope state in sync (#333)
 - [SikamikanikoBG/homelab-monitor #390](https://github.com/SikamikanikoBG/homelab-monitor/pull/390): fix(events): persist alert firings in MCP history
 - [SikamikanikoBG/homelab-monitor #391](https://github.com/SikamikanikoBG/homelab-monitor/pull/391): fix(probes): back off unreachable AI servers (#371)
 - [SikamikanikoBG/homelab-monitor #348](https://github.com/SikamikanikoBG/homelab-monitor/pull/348): fix(fleet): expose GPU cards and containers in fleet payload
 - [SikamikanikoBG/homelab-monitor #236](https://github.com/SikamikanikoBG/homelab-monitor/pull/236): feat: make AI model registry fleet aware
-- [SikamikanikoBG/homelab-monitor #231](https://github.com/SikamikanikoBG/homelab-monitor/pull/231): feat: show maintenance-window badge on public status page
 <!-- RECENT:END -->
 
 ## Goal
