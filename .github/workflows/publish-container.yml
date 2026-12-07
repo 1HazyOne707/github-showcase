@@ -1,0 +1,100 @@
+name: Publish Dashboard Container
+
+on:
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'docs/**'
+      - '.github/workflows/publish-container.yml'
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build local test image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: ghcr.io/1hazyone707/github-showcase:ci-${{ github.sha }}
+
+      - name: Smoke-test the dashboard container
+        env:
+          IMAGE: ghcr.io/1hazyone707/github-showcase:ci-${{ github.sha }}
+        run: |
+          set -euo pipefail
+          docker run --detach --name github-showcase-test \
+            --publish 127.0.0.1:8080:80 "$IMAGE"
+          trap 'docker rm --force github-showcase-test >/dev/null 2>&1 || true' EXIT
+
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8080/ >/tmp/dashboard-index.html; then
+              break
+            fi
+            sleep 1
+          done
+
+          grep -q '<title>GitHub Showcase Dashboard</title>' /tmp/dashboard-index.html
+          curl --fail --silent http://127.0.0.1:8080/dashboard.js >/dev/null
+          curl --fail --silent http://127.0.0.1:8080/data/github-showcase.json >/dev/null
+          curl --fail --silent http://127.0.0.1:8080/data/ontology.json >/dev/null
+          echo 'PASS dashboard container serves HTML, JavaScript, and both data files'
+
+  publish:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/1hazyone707/github-showcase
+          tags: |
+            type=ref,event=tag
+            type=raw,value=latest,enable=${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v') }}
+            type=sha,format=short
+
+      - name: Build and publish multi-architecture image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

@@ -47,20 +47,34 @@ Use [GitHub Discussions](https://github.com/1HazyOne707/github-showcase/discussi
 
 Use [GitHub Issues](https://github.com/1HazyOne707/github-showcase/issues) for actionable bug reports, reproducible defects, concrete feature requests, and work that needs tracking. If a discussion identifies a specific change, open an issue so it can be triaged and tracked.
 
+## Container package
+
+The dashboard can be served as a static Nginx container. The image is built from `docs/` and published to GitHub Container Registry as `ghcr.io/1hazyone707/github-showcase`.
+
+Build and run locally:
+
+```bash
+docker build -t github-showcase:local .
+docker run --rm -p 8080:80 github-showcase:local
+```
+
+Then open `http://localhost:8080`. Pull the published image with `docker pull ghcr.io/1hazyone707/github-showcase:latest` after its first successful publication. Pull requests build and smoke-test the image without publishing. Maintainers publish by pushing a `vX.Y.Z` tag (version, `latest`, and commit tags) or by manually running **Publish Dashboard Container** from the `main` branch (latest and commit tags). Publication uses the repository-scoped `GITHUB_TOKEN`; no long-lived registry credential is stored. The image is not available until the first successful publish run.
+
 ## Releases
 
 Releases use Semantic Versioning and curated entries in [`CHANGELOG.md`](CHANGELOG.md). Maintainers prepare a dated `X.Y.Z` changelog section, merge it to `main`, then push an annotated `vX.Y.Z` tag. The tag-triggered workflow validates that section and creates the GitHub Release; it does not create tags or publish from ordinary pushes. See [the release procedure](docs/releasing.md). No versioned release is published yet.
 
 ## Dependency updates
 
-Dependabot checks GitHub Actions dependencies weekly on Mondays at 09:00 Pacific time. Related action updates are grouped into one pull request, with up to five open update pull requests at a time.
+Dependabot checks GitHub Actions and Docker base-image dependencies weekly on Mondays at 09:00 Pacific time. Updates are grouped by ecosystem, with up to five open update pull requests per ecosystem.
 
 ## Repository Structure
 
-    .github/    workflows, issue templates, PR template
-    docs/       GitHub Pages dashboard (live GitHub metrics, ontology graph)
+    .github/    workflows, issue templates, PR template, Dependabot config
+    Dockerfile  static dashboard container image
+    docs/       GitHub Pages dashboard, JavaScript source, and data
     ontology/   structured project ontology models + schemas
-    scripts/    automation (profile stats, ontology validation)
+    scripts/    automation (profile stats, ontology validation, release notes)
 
 ## Built From
 
