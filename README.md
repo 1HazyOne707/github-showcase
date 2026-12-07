@@ -2,6 +2,20 @@
 
 A living repository demonstrating modern GitHub features through real examples.
 
+## Contents
+
+- [Goal](#goal)
+- [GitHub features demonstrated](#github-features-demonstrated)
+- [Progress](#progress)
+- [Community and contribution guidance](#community-and-contribution-guidance)
+- [Container package](#container-package)
+- [Releases](#releases)
+- [Dependency updates](#dependency-updates)
+- [Code scanning](#code-scanning)
+- [Repository structure](#repository-structure)
+- [Built from](#built-from)
+- [License](#license)
+
 ## Stats
 
 <!-- STATS:START -->
@@ -25,6 +39,21 @@ This repository serves two purposes:
 
 1. Learn GitHub by building with GitHub.
 2. Provide reusable templates, workflows, and examples for future projects.
+
+## GitHub features demonstrated
+
+| Feature | Example in this repository |
+|---|---|
+| GitHub Pages | [Live dashboard](https://1hazyone707.github.io/github-showcase/) built from [`docs/`](docs/) |
+| GitHub Actions and CI | [CI workflow](.github/workflows/ci.yml), [ontology validation](.github/workflows/ontology.yml), and [profile stats automation](.github/workflows/profile-stats.yml) |
+| Issue forms | [Bug report and feature request forms](.github/ISSUE_TEMPLATE/) |
+| Pull request templates | [Pull request template](.github/pull_request_template.md) |
+| GitHub Discussions | [Project discussions and categories](https://github.com/1HazyOne707/github-showcase/discussions) |
+| GitHub Releases | [Release procedure](docs/releasing.md) and [release workflow](.github/workflows/release.yml) |
+| GitHub Packages / GHCR | Public multi-architecture [dashboard container](#container-package) |
+| Dependabot | [Dependency update configuration](.github/dependabot.yml) |
+| Code scanning | [CodeQL workflow](.github/workflows/codeql.yml) |
+| GitHub Projects | [Contributor project board — planned](https://github.com/1HazyOne707/github-showcase/issues/17) |
 
 ## Progress
 
