@@ -40,34 +40,48 @@ async function loadProjectIntelligence(github) {
   const repo = github?.repo || {};
   const ci = github?.ci;
 
-  document.getElementById("project-cards").innerHTML = `
-    <div class="card">
-      <h3>${project.name}</h3>
-      <p>Modules: ${modules.length}</p>
-      <p>Relationships: ${relationships.length}</p>
-    </div>
+  const container = document.getElementById("project-cards");
+  const cards = [];
 
-    <div class="card">
-      <h3>Repository</h3>
-      <p>⭐ Stars: ${repo.stargazers_count || 0}</p>
-      <p>🍴 Forks: ${repo.forks_count || 0}</p>
-      <p>Updated: ${repo.updated_at ? new Date(repo.updated_at).toLocaleDateString() : "unknown"}</p>
-    </div>
+  function createCard(title, lines) {
+    const card = document.createElement("div");
+    card.className = "card";
 
-    <div class="card">
-      <h3>Engineering</h3>
-      <p>Open PRs: ${github?.prs?.length || 0}</p>
-      <p>Open Issues: ${github?.issues?.length || 0}</p>
-      <p>CI: ${ci?.conclusion || "unknown"}</p>
-    </div>
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    card.append(heading);
 
-    ${modules.map(m => `
-      <div class="card">
-        <h3>${m.name}</h3>
-        <p>Type: ${m.type}</p>
-      </div>
-    `).join("")}
-  `;
+    for (const line of lines) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = line;
+      card.append(paragraph);
+    }
+
+    return card;
+  }
+
+  cards.push(createCard(project.name, [
+    `Modules: ${modules.length}`,
+    `Relationships: ${relationships.length}`
+  ]));
+
+  cards.push(createCard("Repository", [
+    `⭐ Stars: ${repo.stargazers_count || 0}`,
+    `🍴 Forks: ${repo.forks_count || 0}`,
+    `Updated: ${repo.updated_at ? new Date(repo.updated_at).toLocaleDateString() : "unknown"}`
+  ]));
+
+  cards.push(createCard("Engineering", [
+    `Open PRs: ${github?.prs?.length || 0}`,
+    `Open Issues: ${github?.issues?.length || 0}`,
+    `CI: ${ci?.conclusion || "unknown"}`
+  ]));
+
+  for (const module of modules) {
+    cards.push(createCard(module.name, [`Type: ${module.type}`]));
+  }
+
+  container.replaceChildren(...cards);
 }
 
 

@@ -47,7 +47,7 @@ Dependabot checks GitHub Actions dependencies weekly on Mondays at 09:00 Pacific
 
 ## Code scanning
 
-CodeQL analyzes Python, JavaScript/TypeScript, and GitHub Actions on pull requests, pushes to `main`, and a weekly schedule (Monday 04:23 UTC). The dashboard JavaScript is kept in `docs/dashboard.js` so it is visible to the JavaScript extractor; the existing CI also runs `node --check`. No source paths are excluded. Review findings under **Security → Code scanning**; verify the affected code and data flow, then create an issue or repair PR for confirmed findings. Dismiss an alert only with a specific documented reason.
+CodeQL analyzes Python, JavaScript/TypeScript, and GitHub Actions on pull requests, pushes to `main`, and a weekly schedule (Monday 04:23 UTC). The dashboard JavaScript is kept in `docs/dashboard.js` so it is visible to the JavaScript extractor; dynamic card content is rendered with DOM text nodes rather than HTML strings, and CI also runs `node --check`. No source paths are excluded. Review findings under **Security → Code scanning**; verify the affected code and data flow, then create an issue or repair PR for confirmed findings. Dismiss an alert only with a specific documented reason.
 
 ## Repository Structure
 
