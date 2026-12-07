@@ -36,7 +36,7 @@ This repository serves two purposes:
 - [x] Security Policy
 - [x] Discussions
 - [x] Releases
-- [ ] Packages
+- [x] Packages
 - [x] Dependabot
 - [x] Code Scanning
 - [ ] Project Board
@@ -58,7 +58,16 @@ docker build -t github-showcase:local .
 docker run --rm -p 8080:80 github-showcase:local
 ```
 
-Then open `http://localhost:8080`. Pull the published image with `docker pull ghcr.io/1hazyone707/github-showcase:latest` after its first successful publication. Pull requests build and smoke-test the image without publishing. Maintainers publish by pushing a `vX.Y.Z` tag (version, `latest`, and commit tags) or by manually running **Publish Dashboard Container** from the `main` branch (latest and commit tags). Publication uses the repository-scoped `GITHUB_TOKEN`; no long-lived registry credential is stored. The image is not available until the first successful publish run.
+Then open `http://localhost:8080`.
+
+The image is published publicly to GitHub Container Registry and supports `linux/amd64` and `linux/arm64`:
+
+```bash
+docker pull ghcr.io/1hazyone707/github-showcase:latest
+docker run --rm -p 8080:80 ghcr.io/1hazyone707/github-showcase:latest
+```
+
+The `latest` tag and immutable commit tag are published by the maintainer-triggered workflow; pushing a `vX.Y.Z` tag also publishes the version tag. Pull requests build and smoke-test the image without publishing. Publication uses the repository-scoped `GITHUB_TOKEN`; no long-lived registry credential is stored.
 
 ## Releases
 
