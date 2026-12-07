@@ -1,4 +1,4 @@
-FROM nginx:1.30.8-alpine3.24
+FROM nginx:1.31-alpine3.24
 
 LABEL org.opencontainers.image.source="https://github.com/1HazyOne707/github-showcase" \
       org.opencontainers.image.title="GitHub Showcase dashboard" \
