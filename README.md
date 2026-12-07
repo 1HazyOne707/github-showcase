@@ -34,12 +34,18 @@ This repository serves two purposes:
 - [x] Issue Forms
 - [x] Pull Request Template
 - [x] Security Policy
-- [ ] Discussions
+- [x] Discussions
 - [ ] Releases
 - [ ] Packages
 - [x] Dependabot
 - [ ] Code Scanning
 - [ ] Project Board
+
+## Community and contribution guidance
+
+Use [GitHub Discussions](https://github.com/1HazyOne707/github-showcase/discussions) for questions, ideas, announcements, and project-level conversation. The repository has Announcements, Q&A, Ideas, and General categories (along with Polls and Show and tell).
+
+Use [GitHub Issues](https://github.com/1HazyOne707/github-showcase/issues) for actionable bug reports, reproducible defects, concrete feature requests, and work that needs tracking. If a discussion identifies a specific change, open an issue so it can be triaged and tracked.
 
 ## Dependency updates
 
