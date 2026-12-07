@@ -35,7 +35,7 @@ This repository serves two purposes:
 - [x] Pull Request Template
 - [x] Security Policy
 - [x] Discussions
-- [ ] Releases
+- [x] Releases
 - [ ] Packages
 - [x] Dependabot
 - [ ] Code Scanning
@@ -46,6 +46,10 @@ This repository serves two purposes:
 Use [GitHub Discussions](https://github.com/1HazyOne707/github-showcase/discussions) for questions, ideas, announcements, and project-level conversation. The repository has Announcements, Q&A, Ideas, and General categories (along with Polls and Show and tell).
 
 Use [GitHub Issues](https://github.com/1HazyOne707/github-showcase/issues) for actionable bug reports, reproducible defects, concrete feature requests, and work that needs tracking. If a discussion identifies a specific change, open an issue so it can be triaged and tracked.
+
+## Releases
+
+Releases use Semantic Versioning and curated entries in [`CHANGELOG.md`](CHANGELOG.md). Maintainers prepare a dated `X.Y.Z` changelog section, merge it to `main`, then push an annotated `vX.Y.Z` tag. The tag-triggered workflow validates that section and creates the GitHub Release; it does not create tags or publish from ordinary pushes. See [the release procedure](docs/releasing.md). No versioned release is published yet.
 
 ## Dependency updates
 

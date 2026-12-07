@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this project are documented here.
+All notable changes to this project are documented here. This project follows Semantic Versioning 2.0.0; published sections use `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
