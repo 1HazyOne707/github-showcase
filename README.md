@@ -38,7 +38,7 @@ This repository serves two purposes:
 - [x] Releases
 - [ ] Packages
 - [x] Dependabot
-- [ ] Code Scanning
+- [x] Code Scanning
 - [ ] Project Board
 
 ## Community and contribution guidance
@@ -55,10 +55,14 @@ Releases use Semantic Versioning and curated entries in [`CHANGELOG.md`](CHANGEL
 
 Dependabot checks GitHub Actions dependencies weekly on Mondays at 09:00 Pacific time. Related action updates are grouped into one pull request, with up to five open update pull requests at a time.
 
+## Code scanning
+
+CodeQL analyzes Python, JavaScript/TypeScript, and GitHub Actions on pull requests, pushes to `main`, and a weekly schedule (Monday 04:23 UTC). The dashboard JavaScript is kept in `docs/dashboard.js` so it is visible to the JavaScript extractor; dynamic card content is rendered with DOM text nodes rather than HTML strings, and CI also runs `node --check`. No source paths are excluded. Review findings under **Security → Code scanning**; verify the affected code and data flow, then create an issue or repair PR for confirmed findings. Dismiss an alert only with a specific documented reason.
+
 ## Repository Structure
 
     .github/    workflows, issue templates, PR template
-    docs/       GitHub Pages dashboard (live GitHub metrics, ontology graph)
+    docs/       GitHub Pages dashboard, JavaScript source, and data
     ontology/   structured project ontology models + schemas
     scripts/    automation (profile stats, ontology validation)
 
