@@ -37,9 +37,13 @@ This repository serves two purposes:
 - [ ] Discussions
 - [ ] Releases
 - [ ] Packages
-- [ ] Dependabot
+- [x] Dependabot
 - [ ] Code Scanning
 - [ ] Project Board
+
+## Dependency updates
+
+Dependabot checks GitHub Actions dependencies weekly on Mondays at 09:00 Pacific time. Related action updates are grouped into one pull request, with up to five open update pull requests at a time.
 
 ## Repository Structure
 
