@@ -1,10 +1,9 @@
-"""Validate the GitHub Showcase dashboard data and inline JavaScript."""
+"""Validate the GitHub Showcase dashboard data and JavaScript source."""
 from __future__ import annotations
 
 import json
 import subprocess
 import sys
-import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -12,26 +11,19 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class InlineScriptParser(HTMLParser):
+class DashboardHTMLParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
-        self.scripts: list[str] = []
-        self.parts: list[str] | None = None
+        self.inline_script_count = 0
+        self.script_sources: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag.lower() == "script" and "src" not in dict(attrs):
-            if self.parts is not None:
-                raise ValueError("Nested inline script element")
-            self.parts = []
-
-    def handle_data(self, data: str) -> None:
-        if self.parts is not None:
-            self.parts.append(data)
-
-    def handle_endtag(self, tag: str) -> None:
-        if tag.lower() == "script" and self.parts is not None:
-            self.scripts.append("".join(self.parts))
-            self.parts = None
+        if tag.lower() == "script":
+            source = dict(attrs).get("src")
+            if source is None:
+                self.inline_script_count += 1
+            else:
+                self.script_sources.append(source)
 
 
 def load_json(relative_path: str) -> Any:
@@ -83,23 +75,32 @@ def validate_project_graph(data: Any, source: str) -> None:
     print(f"PASS {source}: {len(modules)} modules, {len(relationships)} relationships")
 
 
-def validate_inline_javascript() -> None:
-    parser = InlineScriptParser()
+def validate_dashboard_javascript() -> None:
+    parser = DashboardHTMLParser()
     parser.feed((ROOT / "docs/index.html").read_text(encoding="utf-8"))
     parser.close()
-    if len(parser.scripts) != 1:
-        raise ValueError(f"docs/index.html: expected one inline script, found {len(parser.scripts)}")
 
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".js", encoding="utf-8") as source:
-        source.write(parser.scripts[0])
-        source.flush()
-        result = subprocess.run(
-            ["node", "--check", source.name], check=False, capture_output=True, text=True
+    if parser.inline_script_count:
+        raise ValueError(
+            f"docs/index.html: expected external JavaScript, found "
+            f"{parser.inline_script_count} inline script(s)"
         )
+    if parser.script_sources.count("./dashboard.js") != 1:
+        raise ValueError("docs/index.html: expected exactly one ./dashboard.js reference")
+
+    script_path = ROOT / "docs/dashboard.js"
+    if not script_path.is_file():
+        raise ValueError("docs/dashboard.js is missing")
+    result = subprocess.run(
+        ["node", "--check", str(script_path)],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
     if result.returncode:
         detail = result.stderr.strip() or result.stdout.strip()
-        raise ValueError(f"docs/index.html: JavaScript syntax check failed:\n{detail}")
-    print("PASS docs/index.html: inline JavaScript syntax")
+        raise ValueError(f"docs/dashboard.js: JavaScript syntax check failed:\n{detail}")
+    print("PASS docs/dashboard.js: JavaScript syntax")
 
 
 def main() -> int:
@@ -111,7 +112,7 @@ def main() -> int:
             if not isinstance(schema, dict) or not isinstance(schema.get("nodes"), dict) or not isinstance(schema.get("edges"), dict):
                 raise ValueError(f"{path}: expected object-valued nodes and edges")
             print(f"PASS {path}: ontology JSON structure")
-        validate_inline_javascript()
+        validate_dashboard_javascript()
     except (OSError, ValueError) as exc:
         print(f"FAIL dashboard validation: {exc}", file=sys.stderr)
         return 1
