@@ -53,7 +53,7 @@ This repository serves two purposes:
 | GitHub Packages / GHCR | Public multi-architecture [dashboard container](#container-package) |
 | Dependabot | [Dependency update configuration](.github/dependabot.yml) |
 | Code scanning | [CodeQL workflow](.github/workflows/codeql.yml) |
-| GitHub Projects | [Contributor project board — planned](https://github.com/1HazyOne707/github-showcase/issues/17) |
+| GitHub Projects | [Contributor work board](https://github.com/users/1HazyOne707/projects/3) with the workflow and contributor guidance |
 
 ## Progress
 
