@@ -68,7 +68,7 @@ This repository serves two purposes:
 - [x] Packages
 - [x] Dependabot
 - [x] Code Scanning
-- [ ] Project Board
+- [x] Project Board
 
 ## Community and contribution guidance
 
